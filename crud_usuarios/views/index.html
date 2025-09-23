@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
+    <title>CRUD JSON</title>
+  </head>
+  <body>
+    <h1 class="title">Elegir seciones</h1>
+
+    <form id="formUser" class="mb-3">
+      Nombre :
+      <input
+        type="text"
+        id="name"
+        placeholder="Nombre Usuario"
+        class="form-control mb-2"
+        required
+      />
+      Email :
+      <input
+        type="text"
+        id="email"
+        placeholder="Email Usuario"
+        class="form-control mb-2"
+        required
+      />
+      contraseña :
+      <input
+        type="password"
+        id="pass"
+        placeholder="contraseña"
+        class="form-control mb-2"
+        required
+      />
+
+      <button type="submit" class="btn-primary">Agregar</button>
+    </form>
+
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Email</th>
+          <th>password</th>
+          <th>Eliminar</th>
+        </tr>
+      </thead>
+      <tbody id="listaUsuarios"></tbody>
+    </table>
+
+    <script>
+      const form = document.getElementById("formUser");
+      const lista = document.getElementById("listaUsuarios");
+
+      let user = JSON.parse(localStorage.getItem("Usuarios")) || [];
+
+      function mostrarUser() {
+        lista.innerHTML = "";
+        user.forEach((u, i) => {
+          lista.innerHTML += `
+          <tr>
+            <td>${u.nombre}</td>
+            <td>${u.email}</td>
+            <td>${u.pass}</td>
+            <td>
+              <button type="submit" class="btn btn-danger btn-sm" onclick="deleteUser(${i})">Eliminar</button>
+            </td>
+          </tr>`;
+        });
+      }
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nombre = document.getElementById("name").value;
+        const email = document.getElementById("email").value;
+        const pass = document.getElementById("pass").value;
+
+        user.push({ nombre, email, pass });
+        localStorage.setItem("Usuarios", JSON.stringify(user));
+        form.reset();
+        mostrarUser();
+      });
+
+      function deleteUser(i) {
+        user.splice(i, 1);
+        localStorage.setItem("Usuarios", JSON.stringify(user));
+        mostrarUser();
+      }
+
+      mostrarUser();
+    </script>
+  </body>
+</html>
